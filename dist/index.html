@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="profiles.css">
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="action-log.css">
+  <link rel="stylesheet" href="fork.css">
 </head>
 <body>
   <a class="skip" href="#query">跳到搜索</a>
@@ -49,6 +50,18 @@
         </form>
       </details>
     </div>
+  </dialog>
+  <dialog id="fork-dialog" aria-labelledby="fork-title">
+    <header class="fork-head"><span>问径图 · 互动示例</span><button type="button" id="fork-close" aria-label="关闭分叉示例">关闭</button></header>
+    <h2 id="fork-title" tabindex="-1">同一次行动，下一问怎么分叉？</h2>
+    <div class="fork-root">
+      <p class="fork-label">最初的问题</p><h3 id="fork-root-question"></h3>
+      <a id="fork-source" target="_blank" rel="noopener noreferrer"></a>
+      <p class="fork-action"><b>我试了</b><span id="fork-action-text"></span></p>
+    </div>
+    <fieldset class="fork-options"><legend>选一句隔天的观察，看它引出什么追问</legend><div id="fork-choices"></div></fieldset>
+    <div class="fork-result" aria-live="polite" aria-atomic="true"><p class="fork-label">沿这条观察，下一问是</p><p id="fork-next"></p></div>
+    <p class="fork-foot">这个示例可反复切换。你的足迹从自己搜索的第一个问题开始。</p>
   </dialog>
   <dialog id="action-dialog" aria-labelledby="action-heading" aria-describedby="action-question">
     <form id="action-form" autocomplete="off">

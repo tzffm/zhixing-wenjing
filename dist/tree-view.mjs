@@ -4,6 +4,7 @@ import { mapPositions, dragMap } from './tree-drag.mjs';
 import { layoutLivingTree, paintLivingTree } from './living-tree.mjs';
 import { mountOrbitTree } from './orbit-tree.mjs';
 import { treeHabitName, treeTopicColor } from './tree-mesh.mjs';
+import { openReadingFork } from './fork-view.mjs';
 
 const treeStates = {
   searched: {label:'已检索', color:'#52766a'},
@@ -110,6 +111,16 @@ function inspector(parent,node,rows,callbacks) {
   const when=date && !Number.isNaN(date.getTime())?date.toLocaleDateString('zh-CN',{month:'short',day:'numeric'}):'';
   context.textContent=[row?.topic,rel,when].filter(Boolean).join(' · ');
   parent.append(context);
+  if (node.cause) {
+    const cause = dom('section','wt-cause');
+    cause.append(dom('h4','','这句追问是怎么来的？'));
+    const trail = dom('dl');
+    for (const [label,value] of [['原问题',node.cause.question],['做过的事',node.cause.action],['当时的观察',node.cause.note]]) {
+      if (value) trail.append(dom('dt','',label),dom('dd','',value));
+    }
+    cause.append(trail);
+    parent.append(cause);
+  }
   const last=new Date(node.lastSearchedAt || node.date);
   const stamp=Number.isFinite(last.getTime()) ? last.toLocaleString('zh-CN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) : '';
   const activity=dom('p','wt-meta wt-activity','搜索 '+(node.searchCount || 1)+' 次'+(node.actionCount?' · '+node.actionCount+' 条手记':'')+(stamp ? ' · 最近搜索 '+stamp : ''));
@@ -158,6 +169,15 @@ function inspector(parent,node,rows,callbacks) {
   parent.append(actions);
 }
 
+function forkButton() {
+  const trigger = dom('button','fork-trigger','看一次追问怎样分叉');
+  trigger.type = 'button';
+  trigger.setAttribute('aria-haspopup','dialog');
+  trigger.setAttribute('aria-controls','fork-dialog');
+  trigger.addEventListener('click',openReadingFork);
+  return trigger;
+}
+
 export function renderTree(container,options) {
   const key=options.profileKey || 'local';
   let screen=screens.get(container);
@@ -181,7 +201,7 @@ export function renderTree(container,options) {
     blank.append(dom('h2','','还没有搜索足迹'),dom('p','','搜一个你想弄明白的问题，它会成为这张图上的第一个点。'));
     const start=dom('button','wt-primary','搜索第一个问题');start.type='button';
     start.addEventListener('click',()=>document.getElementById('query')?.focus());
-    blank.append(start);shell.append(header,blank);container.replaceChildren(shell);
+    blank.append(start,forkButton());shell.append(header,blank);container.replaceChildren(shell);
     mounts.set(container,{key,mode,treeName});
     return;
   }
@@ -231,7 +251,7 @@ export function renderTree(container,options) {
     switcher.append(button);
   }
   const headerActions=dom('div','wt-header-actions');
-  headerActions.append(switcher,pickerLabel);
+  headerActions.append(forkButton(),switcher,pickerLabel);
   header.append(caption,headerActions);
   const body=dom('div','wt-body'), graphic=dom('div','wt-graphic');
   if(mode==='orbit') {

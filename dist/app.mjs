@@ -88,7 +88,7 @@ function journalRecords() {
 }
 function drawTree() {
   if(!historyStore)return;
-  const nodes = historyStore.all().map(describeNode);
+  const nodes = historyStore.all().map(node => describeNode(node,historyStore.get));
   mapSelection = historyStore.get(mapSelection)?.id || nodes.at(-1)?.id || null;
   renderTree(byId("route-tree"), {nodes, selectedId:mapSelection,profileKey:profiles.current.key,profileName:profiles.current.name,storage:profiles.storage,
     onSelect(id) {mapSelection=id;}, onReopen:reopenNode, onBranch:beginBranch, onRecord:openActionEditor});

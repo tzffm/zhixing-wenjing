@@ -91,8 +91,15 @@ export function completedAction(node, id, outcome, note, nextQuery) {
     {...action,outcome,note:isPersonal(action) ? note.trim() : note,nextQuery,updatedAt:new Date().toISOString()} : action)};
 }
 
-export function describeNode(node) {
+export function describeNode(node, getOrigin) {
   const {result,selectedId} = node.snapshot;
+  const {feedback,turnKind} = node.snapshot;
+  let cause;
+  if (turnKind === "next" && feedback && (feedback.priorAction || feedback.note)) {
+    const origin = typeof getOrigin === "function" && getOrigin(feedback.originId);
+    cause = {question:origin?.query || node.snapshot.refinement?.rootQuestion || "",
+      action:feedback.priorAction || "",note:feedback.note || ""};
+  }
   const hit = result.hits.find(item => item.id === selectedId) || result.hits[0];
   const act = node.actions.reduce((latest, action) =>
     !latest || actionTime(action) > actionTime(latest) ? action : latest, null);
@@ -100,7 +107,7 @@ export function describeNode(node) {
   const status = act ? (outcomes.has(act.outcome) ? act.outcome : isPersonal(act) ? "recorded" : "planned")
     : hit || result.verifiedAnswer || webSource ? "searched" : "empty";
   return {id:node.id, parentId:node.parentId, query:node.query, date:node.date, status,actionCount:node.actions.length,
-    ...(isPersonal(act) ? {actionKind:"personal"} : {}),
+    ...(isPersonal(act) ? {actionKind:"personal"} : {}), ...(cause ? {cause} : {}),
     searchCount:node.searchCount || 1, lastSearchedAt:node.lastSearchedAt || node.date,
     sourceTags:hit && hit.matchKind!=='adjacent' && Array.isArray(hit.tags) ? hit.tags : [],
     sourceTitle:(!isPersonal(act) && act?.title) || hit?.title || result.verifiedAnswer?.sources?.[0]?.label || webSource?.title || "", actionTitle:act?.experiment || (hit ? result.experiment.title : ""),
