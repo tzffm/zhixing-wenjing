@@ -1,0 +1,29 @@
+.wt-scroll{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;overflow-anchor:none}
+.wt-node{cursor:grab;touch-action:none}
+.wt-dragging,.wt-dragging .wt-node{cursor:grabbing}
+.wt-map-controls {
+  position:absolute;z-index:25;left:14px;right:14px;bottom:11px;display:flex;
+  align-items:center;justify-content:space-between;gap:6px;pointer-events:none;
+}
+.wt-drag-tip,.wt-tree-caption {
+  font:500 .78rem/1.45 var(--sans,sans-serif);color:#435a45;
+  background:#f8faefe8;padding:3px 6px;border-radius:4px;
+}
+.wt-view-tools {
+  display:flex;align-items:stretch;flex:none;padding:2px;
+  background:#fbfcf2f0;border:1px solid #abbda3;border-radius:7px;
+  box-shadow:0 2px 5px #475b3d18;pointer-events:auto;
+}
+.wt-rotate,.wt-center {
+  pointer-events:auto;cursor:pointer;background:transparent;border:0;border-radius:4px;
+  min-height:32px;padding:4px 9px;color:#2f5038;font:600 .8rem/1.35 var(--sans,sans-serif);
+}
+.wt-center{margin-left:2px;border-left:1px solid #c8d2bd;border-radius:0 3px 3px 0}
+.wt-center:hover,.wt-rotate:hover,.wt-center:focus-visible,.wt-rotate:focus-visible{background:#e0ebd7}
+.wt-scroll:focus-visible,.wt-center:focus-visible,.wt-rotate:focus-visible{outline:2px solid #985236;outline-offset:-2px}
+@media(max-width:560px){
+  .wt-map-controls{left:7px;right:7px;bottom:7px;align-items:flex-end}
+  .wt-drag-tip{font-size:.72rem;max-width:10rem}
+  .wt-rotate,.wt-center{min-height:38px;padding:4px 7px}
+}
+@media(max-width:355px){.wt-drag-tip{max-width:6rem}}

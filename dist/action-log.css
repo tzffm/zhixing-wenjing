@@ -1,0 +1,42 @@
+#action-dialog {
+  width: min(31rem, calc(100% - 2rem));
+  max-height: 88dvh;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  overflow-y: auto;
+  border: 1px solid #a8b5a4;
+  border-radius: .7rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1rem 4rem #19393040;
+}
+#action-dialog::backdrop { background: #122c25a6; }
+.action-heading, .action-submit { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.action-heading button { background: transparent; border: 0; color: var(--muted); padding: .5rem; }
+#action-question { margin: .8rem 0 1.2rem; border-left: 2px solid #a77751; padding-left: .65rem; line-height: 1.55; overflow-wrap: anywhere; }
+#action-form label { display: block; margin: 1rem 0 .35rem; font-weight: 650; }
+#action-form small { margin-left: .4em; font-size: .77rem; color: var(--muted); font-weight: 400; }
+#action-form textarea, #action-form select {
+  display: block; width: 100%; max-width: 100%; background: #fffef8; color: var(--ink);
+  border: 1px solid #aebbac; border-radius: .3rem; padding: .65rem .75rem; font: inherit; line-height: 1.55;
+}
+#action-form textarea { resize: vertical; }
+#action-form select {
+  appearance: none; padding-right: 2.4rem;
+  background-image: linear-gradient(45deg, transparent 50%, #52695b 50%), linear-gradient(135deg, #52695b 50%, transparent 50%);
+  background-position: right 1.05rem center, right .75rem center;
+  background-size: .32rem .32rem; background-repeat: no-repeat;
+}
+#action-form select:focus-visible { outline: 3px solid #c26d34; outline-offset: 3px; }
+.action-submit { flex-wrap: wrap; justify-content: flex-start; margin-top: 1.4rem; }
+.result-tools { flex-wrap: wrap; align-items: center; }
+.result-tools .actions { margin: 0; }
+.personal-receipt { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .85rem; color: var(--ink); border-left: 2px solid #719480; padding: .35rem .75rem; margin: .2rem 0 1rem; background: #edf1e7; }
+.personal-receipt span { flex: 1 1 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.personal-receipt b { font-size: .83rem; }
+.record, .wt-facts dd { overflow-wrap: anywhere; }
+.record h3, .record .case-note, .wt-facts dd { white-space: pre-wrap; }
+.record .actions { margin-top: .6rem; }
+@media(max-width: 550px) {
+  .result-tools { align-items: flex-start; flex-direction: column; }
+  .action-submit button { flex: 1 1 auto; }
+}

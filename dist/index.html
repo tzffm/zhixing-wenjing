@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#16372f">
+  <meta name="description" content="知行问径根据记忆线索找回知乎问题，梳理证据，再把一个判断变成今天可以验证的行动。">
+  <title>知行问径 · 知乎回答搜索</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tree.css">
+  <link rel="stylesheet" href="tree-drag.css">
+  <link rel="stylesheet" href="orbit-tree.css">
+  <link rel="stylesheet" href="footprint-finder.css">
+  <link rel="stylesheet" href="reading.css">
+  <link rel="stylesheet" href="profiles.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="action-log.css">
+</head>
+<body>
+  <a class="skip" href="#query">跳到搜索</a>
+  <header class="masthead">
+    <div class="bar wrap">
+      <a href="#home" class="brand" aria-label="知行问径首页"><span class="seal" aria-hidden="true">径</span><strong>知行问径</strong></a>
+      <nav aria-label="工作区"><button type="button" id="nav-map" class="nav-item active" aria-current="page">问径图</button><button type="button" id="nav-search" class="nav-item">问径搜索</button><button type="button" id="nav-journal" class="nav-item">行动手记<span id="journal-count" class="count">0</span></button></nav>
+      <div class="connection"><span class="indicator"></span><span id="source-state">知乎公开网页</span><a id="auth-link" href="/auth/zhihu" hidden>登录知乎</a><button id="sign-out" class="text-btn" type="button" hidden>退出</button><button id="profile-toggle" class="profile-toggle" type="button" aria-haspopup="dialog" aria-controls="profile-dialog" disabled><span class="profile-mark" aria-hidden="true"></span><span id="profile-current">我的档案</span></button><button id="new-visitor" class="guest-handoff" type="button" title="为下一位访客打开空白问径" hidden>下一位访客</button></div>
+    </div>
+  </header>
+  <dialog id="profile-dialog" class="profile-dialog" aria-labelledby="profile-heading">
+    <div class="profile-head"><h2 id="profile-heading">个人档案</h2><button type="button" id="profile-close">关闭</button></div>
+    <p id="profile-description">新访客从空白问径开始。</p>
+    <div id="profile-list" aria-label="我的档案"></div>
+    <form id="profile-form">
+      <label for="profile-name">新档案名称</label>
+      <div class="profile-entry"><input type="text" id="profile-name" maxlength="36" placeholder="例如，小林" autocomplete="off" required><button type="submit">创建并切换</button></div>
+      <p id="profile-error" role="status"></p>
+    </form>
+    <div id="visit-tools">
+      <details class="visit-section" id="save-visit">
+        <summary>保存我的续访码</summary>
+        <p>在这个浏览器再次访问时，凭此码找回自己的档案和足迹。</p>
+        <div class="profile-entry"><input id="visit-code" aria-label="我的续访码" readonly autocomplete="off" spellcheck="false"><button type="button" id="copy-visit-code">复制</button></div>
+        <p id="copy-status" role="status"></p>
+      </details>
+      <details class="visit-section" id="restore-visit">
+        <summary>用续访码找回档案</summary>
+        <form id="restore-form" autocomplete="off">
+          <div class="profile-entry"><input id="restore-code" aria-label="此前保存的续访码" placeholder="输入此前保存的续访码" autocomplete="off" spellcheck="false" maxlength="100" required><button type="submit">找回</button></div>
+          <p id="restore-error" role="status"></p>
+        </form>
+      </details>
+    </div>
+  </dialog>
+  <dialog id="action-dialog" aria-labelledby="action-heading" aria-describedby="action-question">
+    <form id="action-form" autocomplete="off">
+      <header class="action-heading"><h2 id="action-heading">记录我的行动</h2><button id="action-close" type="button" aria-label="关闭行动记录">关闭</button></header>
+      <p id="action-question"></p>
+      <label for="action-text">我做了什么</label>
+      <textarea id="action-text" rows="3" maxlength="500" required placeholder="写下你实际尝试的一步"></textarea>
+      <label for="action-note">观察到什么 <small>选填</small></label>
+      <textarea id="action-note" rows="2" maxlength="500" placeholder="结果如何，或者卡在了哪里？"></textarea>
+      <label for="action-outcome">行动结果 <small>选填</small></label>
+      <select id="action-outcome"><option value="">暂不填写</option><option value="helped">验证有效</option><option value="stuck">遇到阻碍</option><option value="mismatch">与预期不符</option></select>
+      <p class="footnote">保存到当前档案。选“保存并继续找”会把行动和观察作为新的检索线索。</p>
+      <div class="action-submit"><button type="submit" value="save" class="primary">保存行动</button><button type="submit" value="continue" class="secondary">保存并继续找</button></div>
+    </form>
+  </dialog>
+  <main id="home" class="wrap">
+    <div id="search-view">
+      <section class="map-intro" aria-labelledby="page-title">
+        <div class="map-lead">
+          <h1 id="page-title">问径图</h1>
+          <p id="workspace-description">沿一个问题出发，回看它长出的追问与行动。</p>
+        </div>
+        <form id="search-form" class="query-form" role="search">
+          <div id="branch-context" class="branch-context" hidden><span>接着问</span><strong id="branch-parent"></strong><button id="branch-cancel" type="button">取消追问</button></div>
+          <label for="query" class="field-label">输入问题或你记得的线索</label>
+          <div class="query-row"><span class="search-icon" aria-hidden="true"></span><input type="search" name="q" id="query" aria-describedby="search-disclosure" placeholder="输入你的问题或记得的线索" maxlength="300" autocomplete="off" required><button id="search-submit" class="primary" type="submit">搜知乎回答</button></div>
+          <p id="search-disclosure" class="search-disclosure">需要联网补查时，问径会把检索词发给 Exa，查找知乎公开网页。</p>
+        </form>
+      </section>
+      <p id="live-status" role="status" class="status" aria-live="polite"></p>
+      <section id="results" aria-label="问径搜索结果" hidden></section>
+      <section id="route-tree" aria-label="问题与进展的立体问径树" tabindex="-1"></section>
+    </div>
+    <section id="journal-view" class="journal" aria-labelledby="journal-title" hidden>
+      <div class="eyebrow"><i></i>知行合一</div>
+      <h1 id="journal-title" tabindex="-1">行动手记<span>。</span></h1>
+      <p>回看你选中的问题、做过的验证，以及从中生出的下一问。</p>
+      <div id="records"></div>
+    </section>
+  </main>
+  <footer class="wrap"><span><b>知行问径</b> / 知乎黑客松参赛原型</span><span>问径图和行动手记保存在当前浏览器</span></footer>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
