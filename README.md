@@ -4,9 +4,13 @@
 
 ![知行问径封面。一条分支依次连接搜索知乎、记录行动和带着反馈再搜。](docs/cover.png)
 
-知乎黑客松 S3 · AI × 知识与探索 · 公开版 1.0.2
+知乎黑客松 S3 · AI × 知识与探索 · 公开版 1.0.3
 
 [直接体验](https://9i4abmrxoz8m.aiworks.site/) · [73 秒演示视频](https://9i4abmrxoz8m.aiworks.site/intro.html) · [在线产品说明书](https://9i4abmrxoz8m.aiworks.site/proposal.pdf) · [知乎黑客松作品页](https://www.zhihu.com/hackathon/project/30277?activity_code=zhihu_hackathon_2026_p3) · [仓库内 PDF](docs/proposal.pdf)
+
+## 先看看一句观察怎样改变追问
+
+首页点「看一次追问怎样分叉」。两条分支都从「合上书写下三个要点」开始。切换隔天的观察，比较只记得一条和想不起书中例子时，各自引出的下一问。示例独立于个人足迹。自己搜索、记录行动并确认下一问后，在问径图点开追问节点，可以看到当时的行动和观察。
 
 ## 一次阅读的问径
 

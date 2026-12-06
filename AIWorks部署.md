@@ -1,10 +1,10 @@
 # 部署知行问径
 
-公开版 1.0.2 使用 AI Works 静态托管。本仓库同时提供可运行的 Node 源码。[正式体验](https://9i4abmrxoz8m.aiworks.site/) · [知乎 AI Works 项目页](https://www.zhihu.com/project/detail/60755)
+公开版 1.0.3 使用 AI Works 静态托管。本仓库同时提供可运行的 Node 源码。[正式体验](https://9i4abmrxoz8m.aiworks.site/) · [知乎 AI Works 项目页](https://www.zhihu.com/project/detail/60755)
 
 ## 发布 AI Works 静态版
 
-1. 下载仓库里的部署包，保留 ZIP 及其顶层目录 `zhixing-demo/`。其中包含前端、视频、PDF 和平台生成的部署描述。[下载 1.0.2 部署包](deploy/zhixing-demo.zip)
+1. 下载仓库里的部署包，保留 ZIP 及其顶层目录 `zhixing-demo/`。其中包含前端、视频、PDF 和平台生成的部署描述。[下载 1.0.3 部署包](deploy/zhixing-demo.zip)
 2. 在自己的 AI Works 项目中选择源码部署，上传该 ZIP。平台按包内配置使用 Node 20，运行 `npm ci`、`npm run build:track`，并托管生成的 `dist/`。查看构建和审核结果后，取得正式体验地址。
 3. 在未登录的手机浏览器打开正式地址，搜索「为什么读完一本书，合上就记不住？」并点开知乎原回答。再访问同一域名的 `/intro.html` 和 `/proposal.pdf`，核对视频与说明书。作者专用的预览地址会要求登录。
 

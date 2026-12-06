@@ -1,6 +1,6 @@
 {
   "name": "zhixing-wenjing",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "从模糊线索找回知乎问题，用一次小行动验证读到的经验。",
   "private": true,
   "type": "module",
